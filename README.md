@@ -1,17 +1,29 @@
-# truesoulcards
+# True Soul Cards
 
-A new Flutter project.
+Conversation cards with deep questions for meaningful connections. Pick a category, swipe through prompts, or add your own. The app works offline after the first sync.
 
-## Getting Started
+## What it includes
 
-This project is a starting point for a Flutter application.
+- Category picker for adults and kids, plus custom categories
+- Card swiper with question details, sharing, and adjustable text size
+- Question upload into the user's own categories
+- Local SQLite storage and sync from a remote question catalog
+- Eight languages: English, Ukrainian, German, French, Italian, Spanish, Portuguese, and Polish
+- Banner ads and a one-time in-app purchase to remove them
+- Firebase Analytics and Crashlytics
 
-A few resources to get you started if this is your first Flutter project:
+## Stack
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Flutter, Riverpod, sqflite, Firebase, Google Mobile Ads, and in-app purchases.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# truesoulcards
+## Run locally
+
+Requires Flutter SDK `^3.7.2`.
+
+```bash
+cp .env.example .env.dev
+cp .env.example .env.prod
+# fill in BASE_URL, AdMob ids, and the remove-ads product id
+flutter pub get
+flutter run --dart-define=ENV=dev
+```

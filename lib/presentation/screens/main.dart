@@ -17,7 +17,7 @@ import 'package:truesoulcards/core/services/sync_service.dart';
 import 'package:truesoulcards/l10n/app_localizations.dart';
 import 'categories.dart';
 import 'categories_settings.dart';
-import 'UploadQuestionsScreen.dart';
+import 'upload_questions_screen.dart';
 
 class MainScreen extends ConsumerStatefulWidget {
   const MainScreen({super.key});
