@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -66,6 +70,27 @@ class MainScreenState extends ConsumerState<MainScreen> {
     setState(() {
       _isLoading = false;
     });
+
+    if (!mounted) return;
+    await _subscribeToNewSets();
+  }
+
+  Future<void> _subscribeToNewSets() async {
+    if (kIsWeb || !Platform.isAndroid) return;
+
+    try {
+      await FirebaseMessaging.instance.requestPermission(
+        alert: true,
+        badge: true,
+        sound: true,
+      );
+
+      const env = String.fromEnvironment('ENV', defaultValue: 'dev');
+      final topic = env == 'prod' ? 'new_sets' : 'new_sets_dev';
+      await FirebaseMessaging.instance.subscribeToTopic(topic);
+    } catch (e) {
+      debugPrint('FCM subscribe failed: $e');
+    }
   }
 
   void _setScreen(String identifier) async {

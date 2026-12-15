@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="new_set_notification_title">Hay un nuevo conjunto de cartas disponible</string>
+    <string name="new_sets_channel_name">Nuevos conjuntos de cartas</string>
+    <string name="new_sets_channel_description">Notificaciones sobre nuevos conjuntos de cartas</string>
+</resources>

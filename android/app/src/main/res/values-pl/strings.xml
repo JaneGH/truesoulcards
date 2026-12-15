@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="new_set_notification_title">Dostępny jest nowy zestaw kart</string>
+    <string name="new_sets_channel_name">Nowe zestawy kart</string>
+    <string name="new_sets_channel_description">Powiadomienia o nowych zestawach kart</string>
+</resources>

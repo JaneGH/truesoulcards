@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="new_set_notification_title">Доступний новий набір карток</string>
+    <string name="new_sets_channel_name">Нові набори карток</string>
+    <string name="new_sets_channel_description">Сповіщення про нові набори карток</string>
+</resources>
