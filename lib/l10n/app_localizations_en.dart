@@ -424,4 +424,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get delete_category_confirm =>
       'Delete this category and all questions inside it?';
+
+  @override
+  String get new_set_download_title => 'A new card set is available';
+
+  @override
+  String get new_set_download_body => 'Download it now?';
+
+  @override
+  String get new_set_download_confirm => 'Download';
+
+  @override
+  String get new_set_download_later => 'Not now';
+
+  @override
+  String get questions_download_complete => 'Download complete';
 }

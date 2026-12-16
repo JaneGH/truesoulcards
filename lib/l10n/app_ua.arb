@@ -218,5 +218,10 @@
   "create_category_icon_label": "Іконка",
   "rename_category": "Редагувати категорію",
   "delete_category": "Видалити категорію",
-  "delete_category_confirm": "Видалити цю категорію та всі питання в ній?"
+  "delete_category_confirm": "Видалити цю категорію та всі питання в ній?",
+  "new_set_download_title": "Доступний новий набір карток",
+  "new_set_download_body": "Завантажити його зараз?",
+  "new_set_download_confirm": "Завантажити",
+  "new_set_download_later": "Не зараз",
+  "questions_download_complete": "Завантаження завершено"
 }

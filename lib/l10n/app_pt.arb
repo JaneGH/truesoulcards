@@ -218,5 +218,10 @@
   "create_category_icon_label": "Ícone",
   "rename_category": "Editar categoria",
   "delete_category": "Eliminar categoria",
-  "delete_category_confirm": "Eliminar esta categoria e todas as perguntas dentro dela?"
+  "delete_category_confirm": "Eliminar esta categoria e todas as perguntas dentro dela?",
+  "new_set_download_title": "Há um novo conjunto de cartas disponível",
+  "new_set_download_body": "Descarregar agora?",
+  "new_set_download_confirm": "Descarregar",
+  "new_set_download_later": "Agora não",
+  "questions_download_complete": "Transferência concluída"
 }

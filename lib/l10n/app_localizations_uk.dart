@@ -424,4 +424,19 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get delete_category_confirm =>
       'Видалити цю категорію та всі питання в ній?';
+
+  @override
+  String get new_set_download_title => 'Доступний новий набір карток';
+
+  @override
+  String get new_set_download_body => 'Завантажити його зараз?';
+
+  @override
+  String get new_set_download_confirm => 'Завантажити';
+
+  @override
+  String get new_set_download_later => 'Не зараз';
+
+  @override
+  String get questions_download_complete => 'Завантаження завершено';
 }

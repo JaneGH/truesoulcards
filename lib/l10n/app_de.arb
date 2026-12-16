@@ -218,5 +218,10 @@
   "create_category_icon_label": "Symbol",
   "rename_category": "Kategorie bearbeiten",
   "delete_category": "Kategorie löschen",
-  "delete_category_confirm": "Diese Kategorie und alle darin enthaltenen Fragen löschen?"
+  "delete_category_confirm": "Diese Kategorie und alle darin enthaltenen Fragen löschen?",
+  "new_set_download_title": "Ein neues Kartenset ist verfügbar",
+  "new_set_download_body": "Jetzt herunterladen?",
+  "new_set_download_confirm": "Herunterladen",
+  "new_set_download_later": "Nicht jetzt",
+  "questions_download_complete": "Download abgeschlossen"
 }

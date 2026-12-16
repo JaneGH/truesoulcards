@@ -426,4 +426,19 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get delete_category_confirm =>
       'Usunąć tę kategorię i wszystkie pytania w niej?';
+
+  @override
+  String get new_set_download_title => 'Dostępny jest nowy zestaw kart';
+
+  @override
+  String get new_set_download_body => 'Pobrać go teraz?';
+
+  @override
+  String get new_set_download_confirm => 'Pobierz';
+
+  @override
+  String get new_set_download_later => 'Nie teraz';
+
+  @override
+  String get questions_download_complete => 'Pobieranie zakończone';
 }

@@ -433,4 +433,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get delete_category_confirm =>
       'Supprimer cette catégorie et toutes les questions qu\'elle contient ?';
+
+  @override
+  String get new_set_download_title =>
+      'Un nouvel ensemble de cartes est disponible';
+
+  @override
+  String get new_set_download_body => 'Le télécharger maintenant ?';
+
+  @override
+  String get new_set_download_confirm => 'Télécharger';
+
+  @override
+  String get new_set_download_later => 'Pas maintenant';
+
+  @override
+  String get questions_download_complete => 'Téléchargement terminé';
 }

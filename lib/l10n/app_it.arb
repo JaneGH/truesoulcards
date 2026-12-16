@@ -218,5 +218,10 @@
   "create_category_icon_label": "Icona",
   "rename_category": "Modifica categoria",
   "delete_category": "Elimina categoria",
-  "delete_category_confirm": "Eliminare questa categoria e tutte le domande al suo interno?"
+  "delete_category_confirm": "Eliminare questa categoria e tutte le domande al suo interno?",
+  "new_set_download_title": "È disponibile un nuovo set di carte",
+  "new_set_download_body": "Scaricarlo adesso?",
+  "new_set_download_confirm": "Scarica",
+  "new_set_download_later": "Non ora",
+  "questions_download_complete": "Download completato"
 }

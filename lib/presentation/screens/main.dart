@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -34,6 +35,9 @@ class MainScreenState extends ConsumerState<MainScreen> {
   int _currentIndex = 0;
   bool isDownloading = false;
   bool _isLoading = false;
+  bool _newSetPromptOpen = false;
+  StreamSubscription<RemoteMessage>? _onMessageSub;
+  StreamSubscription<RemoteMessage>? _onOpenedSub;
 
   @override
   void initState() {
@@ -47,6 +51,13 @@ class MainScreenState extends ConsumerState<MainScreen> {
     });
 
     _fetchInitialData();
+  }
+
+  @override
+  void dispose() {
+    _onMessageSub?.cancel();
+    _onOpenedSub?.cancel();
+    super.dispose();
   }
 
   void _fetchInitialData() async {
@@ -73,6 +84,8 @@ class MainScreenState extends ConsumerState<MainScreen> {
 
     if (!mounted) return;
     await _subscribeToNewSets();
+    if (!mounted) return;
+    await _listenForNewSets();
   }
 
   Future<void> _subscribeToNewSets() async {
@@ -90,6 +103,52 @@ class MainScreenState extends ConsumerState<MainScreen> {
       await FirebaseMessaging.instance.subscribeToTopic(topic);
     } catch (e) {
       debugPrint('FCM subscribe failed: $e');
+    }
+  }
+
+  Future<void> _listenForNewSets() async {
+    if (kIsWeb || !Platform.isAndroid) return;
+
+    _onMessageSub ??= FirebaseMessaging.onMessage.listen((_) {
+      _askToDownloadNewSet();
+    });
+    _onOpenedSub ??= FirebaseMessaging.onMessageOpenedApp.listen((_) {
+      _askToDownloadNewSet();
+    });
+
+    final initial = await FirebaseMessaging.instance.getInitialMessage();
+    if (!mounted || initial == null) return;
+    _askToDownloadNewSet();
+  }
+
+  Future<void> _askToDownloadNewSet() async {
+    if (!mounted || _newSetPromptOpen) return;
+    _newSetPromptOpen = true;
+
+    final l10n = AppLocalizations.of(context);
+    final download = await showDialog<bool>(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          title: Text(l10n.new_set_download_title),
+          content: Text(l10n.new_set_download_body),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(l10n.new_set_download_later),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(l10n.new_set_download_confirm),
+            ),
+          ],
+        );
+      },
+    );
+
+    _newSetPromptOpen = false;
+    if (download == true && mounted) {
+      await _refreshQuestions();
     }
   }
 
@@ -167,6 +226,14 @@ class MainScreenState extends ConsumerState<MainScreen> {
       if (mounted) {
         await refreshSyncedCategoryProviders(ref);
       }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context).questions_download_complete,
+          ),
+        ),
+      );
     } catch (e) {
       if (!mounted) return;
 
@@ -186,7 +253,9 @@ class MainScreenState extends ConsumerState<MainScreen> {
         ),
       );
     } finally {
-      setState(() => isDownloading = false);
+      if (mounted) {
+        setState(() => isDownloading = false);
+      }
     }
   }
 
@@ -217,6 +286,12 @@ class MainScreenState extends ConsumerState<MainScreen> {
             appBarText,
             style: theme.appBarTheme.titleTextStyle,
           ),
+          bottom: isDownloading
+              ? const PreferredSize(
+                  preferredSize: Size.fromHeight(3),
+                  child: LinearProgressIndicator(minHeight: 3),
+                )
+              : null,
         ),
 
         drawer: MainDrawer(

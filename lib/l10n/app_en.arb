@@ -218,5 +218,10 @@
    "create_category_icon_label": "Icon",
    "rename_category": "Edit category",
    "delete_category": "Delete category",
-   "delete_category_confirm": "Delete this category and all questions inside it?"
+   "delete_category_confirm": "Delete this category and all questions inside it?",
+   "new_set_download_title": "A new card set is available",
+   "new_set_download_body": "Download it now?",
+   "new_set_download_confirm": "Download",
+   "new_set_download_later": "Not now",
+   "questions_download_complete": "Download complete"
 }

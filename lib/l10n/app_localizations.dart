@@ -841,6 +841,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete this category and all questions inside it?'**
   String get delete_category_confirm;
+
+  /// No description provided for @new_set_download_title.
+  ///
+  /// In en, this message translates to:
+  /// **'A new card set is available'**
+  String get new_set_download_title;
+
+  /// No description provided for @new_set_download_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Download it now?'**
+  String get new_set_download_body;
+
+  /// No description provided for @new_set_download_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get new_set_download_confirm;
+
+  /// No description provided for @new_set_download_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get new_set_download_later;
+
+  /// No description provided for @questions_download_complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Download complete'**
+  String get questions_download_complete;
 }
 
 class _AppLocalizationsDelegate
